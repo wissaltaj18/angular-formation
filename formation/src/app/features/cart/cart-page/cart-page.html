@@ -1,0 +1,26 @@
+<section>
+  <h2>Mon panier</h2>
+
+  @if (isEmpty()) {
+    <p class="empty">Votre panier est vide.</p>
+    <a routerLink="/products">Découvrir les produits</a>
+  } @else {
+    @for (item of items(); track item.product.id) {
+      <app-cart-line
+        [item]="item"
+        (quantityChanged)="onQuantityChanged($event)"
+        (removed)="onRemoved($event)"
+      />
+    }
+
+    <div class="summary">
+      <p>{{ totalItems() }} article(s)</p>
+      <p class="grand">Total : {{ totalPrice() | currency:'MAD':'symbol':'1.0-0' }}</p>
+    </div>
+
+    <div class="actions">
+      <button class="clear" (click)="clear()">Vider le panier</button>
+      <a routerLink="/products">Continuer mes achats</a>
+    </div>
+  }
+</section>

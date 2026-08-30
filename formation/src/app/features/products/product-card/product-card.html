@@ -1,0 +1,36 @@
+<article class="card" [appOutOfStock]="!isAvailable()">
+  <header>
+    <h3 [appHighlight]="'#e3f2fd'">{{ product().name | titlecase }}</h3>
+    @if (hasDiscount()) {
+      <span class="badge">-{{ product().discount }}%</span>
+    }
+  </header>
+
+  <p class="category">{{ product().category }}</p>
+
+  <p class="desc">{{ product().description | truncate:70 }}</p>
+
+  <p class="price">
+    @if (hasDiscount()) {
+      <span class="old">{{ product().price | currency:'MAD':'symbol':'1.0-0' }}</span>
+      <span class="new">{{ product().price | discount:product().discount | currency:'MAD':'symbol':'1.0-0' }}</span>
+    } @else {
+      <span class="new">{{ product().price | currency:'MAD':'symbol':'1.0-0' }}</span>
+    }
+  </p>
+
+  <p class="stock">
+    @if (isAvailable()) {
+      <span class="ok">En stock ({{ product().stock }})</span>
+    } @else {
+      <span class="ko">Rupture de stock</span>
+    }
+  </p>
+
+  <span class="fast" *appIfStock="product().stock; minimum: 5">Expédition immédiate</span>
+
+  <footer>
+    <a [routerLink]="['/products', product().id]">Détail</a>
+    <button (click)="addToCart()" [disabled]="!isAvailable()">Ajouter au panier</button>
+  </footer>
+</article>

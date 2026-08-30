@@ -1,0 +1,8 @@
+section { max-width: 700px; margin: 0 auto; padding: 1.5rem; }
+.back { background: none; border: none; color: #1976d2; cursor: pointer; padding: 0; margin-bottom: 1rem; }
+.category { color: #888; }
+.desc { color: #444; line-height: 1.5; }
+.specs { list-style: none; padding: 0; }
+.specs li { padding: .4rem 0; border-bottom: 1px solid #eee; }
+button:not(.back) { padding: .6rem 1.2rem; border: none; border-radius: 6px; background: #1976d2; color: #fff; cursor: pointer; margin-top: 1rem; }
+button:disabled { background: #bbb; cursor: not-allowed; }

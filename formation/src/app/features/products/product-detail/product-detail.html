@@ -1,0 +1,29 @@
+<section>
+  <button class="back" (click)="back()">← Retour à la liste</button>
+
+  @if (product(); as p) {
+    <h2>{{ p.name | titlecase }}</h2>
+    <p class="category">{{ p.category }}</p>
+    <p class="desc">{{ p.description ?? 'Aucune description disponible.' }}</p>
+
+    <ul class="specs">
+      <li>Prix catalogue : {{ p.price | currency:'MAD':'symbol':'1.0-0' }}</li>
+      @if (p.discount) {
+        <li>Remise : {{ p.discount }}%</li>
+        <li><strong>Prix final : {{ p.price | discount:p.discount | currency:'MAD':'symbol':'1.0-0' }}</strong></li>
+      }
+      <li>Stock : {{ p.stock }}</li>
+      <li>Référence : #{{ p.id }}</li>
+    </ul>
+
+    <button (click)="addToCart()" [disabled]="!isAvailable()">
+      {{ isAvailable() ? 'Ajouter au panier' : 'Indisponible' }}
+    </button>
+  } @else {
+    <app-error-message
+      message="Ce produit n'existe pas."
+      [retryable]="false"
+    />
+    <a routerLink="/products">Voir tous les produits</a>
+  }
+</section>

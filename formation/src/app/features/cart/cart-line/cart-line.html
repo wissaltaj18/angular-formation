@@ -1,0 +1,16 @@
+<div class="line">
+  <div class="info">
+    <strong>{{ item().product.name }}</strong>
+    <span class="unit">{{ unitPrice() | currency:'MAD':'symbol':'1.0-0' }} / unité</span>
+  </div>
+
+  <div class="qty">
+    <button (click)="decrease()">−</button>
+    <span>{{ item().quantity }}</span>
+    <button (click)="increase()">+</button>
+  </div>
+
+  <div class="total">{{ lineTotal() | currency:'MAD':'symbol':'1.0-0' }}</div>
+
+  <button class="del" (click)="remove()">Supprimer</button>
+</div>

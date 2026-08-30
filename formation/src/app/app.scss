@@ -1,0 +1,14 @@
+header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 1.5rem; border-bottom: 1px solid #e0e0e0; background: #fff;
+
+  .logo { font-weight: 700; font-size: 1.15rem; color: #1976d2; }
+  nav { display: flex; gap: 1.5rem; }
+  a { text-decoration: none; color: #444; position: relative; }
+  a.active { color: #1976d2; font-weight: 600; }
+  .count {
+    background: #e53935; color: #fff; border-radius: 10px;
+    padding: .05rem .45rem; font-size: .75rem; margin-left: .3rem;
+  }
+}
+main { background: #fafafa; min-height: calc(100vh - 60px); }

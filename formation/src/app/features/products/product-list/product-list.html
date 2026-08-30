@@ -1,0 +1,36 @@
+<section>
+  <h2>Nos produits</h2>
+
+  <div class="filters">
+    <input type="text" placeholder="Rechercher un produit..." [value]="search()" (input)="onSearch($event)" />
+
+    <select (change)="onCategory($event)">
+      <option value="">Toutes les catégories</option>
+      @for (c of categories(); track c) {
+        <option [value]="c" [selected]="c === selectedCategory()">{{ c }}</option>
+      }
+    </select>
+
+    <select (change)="onSort($event)">
+      <option value="none">Trier</option>
+      <option value="asc">Prix croissant</option>
+      <option value="desc">Prix décroissant</option>
+    </select>
+
+    <button (click)="reset()">Réinitialiser</button>
+  </div>
+
+  <p class="count">{{ resultCount() }} produit(s) trouvé(s)</p>
+
+  @if (lastAdded(); as name) {
+    <p class="toast">{{ name }} ajouté au panier</p>
+  }
+
+  <div class="grid">
+    @for (p of visibleProducts(); track p.id) {
+      <app-product-card [product]="p" (added)="onAdded($event)" />
+    } @empty {
+      <p class="empty">Aucun produit ne correspond à votre recherche.</p>
+    }
+  </div>
+</section>

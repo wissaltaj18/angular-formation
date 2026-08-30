@@ -1,0 +1,16 @@
+<header>
+  <span class="logo">TechShop</span>
+  <nav>
+    <a routerLink="/products" routerLinkActive="active">Produits</a>
+    <a routerLink="/cart" routerLinkActive="active">
+      Panier
+      @if (cartCount() > 0) {
+        <span class="count">{{ cartCount() }}</span>
+      }
+    </a>
+  </nav>
+</header>
+
+<main>
+  <router-outlet />
+</main>
